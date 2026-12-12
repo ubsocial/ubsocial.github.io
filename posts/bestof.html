@@ -3,190 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="../icons/logoTit.png">
-    <link rel="stylesheet" href="../estilo.css">
-    <title>UB Social</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Great+Vibes&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>Best Of | UB Social</title>
+    <style>
+        /* CSS mínimo: dourado, vidro translúcido, fontes e rolagem suave (itens que o Bootstrap não traz) */
+        html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+        body { font-family: 'Manrope', system-ui, sans-serif; background: radial-gradient(60rem 28rem at 50% -8%, rgba(226, 187, 90, .2), transparent 65%), #050505; }
+        h1, h2, h3, .navbar-brand, .marca { font-family: 'Sora', system-ui, sans-serif; letter-spacing: -.02em; }
+        .ouro { color: #e2bb5a; }
+        .ouro-grad { background: linear-gradient(135deg, #fff0b8, #e6b94c 45%, #b8862b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .vidro { background: linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)); border: 1px solid rgba(255, 255, 255, .1); border-radius: 1.25rem; box-shadow: 0 1rem 2rem rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .1); }
+        @property --x { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+        @property --y { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+        .vidro { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, --x .4s ease-out, --y .4s ease-out; }
+        .card.vidro { overflow: hidden; }
+        .card.vidro::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(12rem circle at var(--x) var(--y), rgba(255, 255, 255, .17), rgba(255, 255, 255, .05) 45%, transparent 70%); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+        .card.vidro:hover::after { opacity: 0.4; }
+        .zonas { position: absolute; inset: 0; z-index: 1; display: grid; grid-template: repeat(3, 1fr) / repeat(4, 1fr); }
+        .card.vidro:hover, .btn.vidro:hover { transform: translateY(-4px); border-color: rgba(226, 187, 90, .6); box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, .6), 0 0 2rem rgba(226, 187, 90, .16), inset 0 1px 0 rgba(255, 255, 255, .18); }
+        .card.vidro:has(.zonas i:nth-child(1):hover) { --x: 12.5%; --y: 16.7%; }
+        .card.vidro:has(.zonas i:nth-child(2):hover) { --x: 37.5%; --y: 16.7%; }
+        .card.vidro:has(.zonas i:nth-child(3):hover) { --x: 62.5%; --y: 16.7%; }
+        .card.vidro:has(.zonas i:nth-child(4):hover) { --x: 87.5%; --y: 16.7%; }
+        .card.vidro:has(.zonas i:nth-child(5):hover) { --x: 12.5%; --y: 50.0%; }
+        .card.vidro:has(.zonas i:nth-child(6):hover) { --x: 37.5%; --y: 50.0%; }
+        .card.vidro:has(.zonas i:nth-child(7):hover) { --x: 62.5%; --y: 50.0%; }
+        .card.vidro:has(.zonas i:nth-child(8):hover) { --x: 87.5%; --y: 50.0%; }
+        .card.vidro:has(.zonas i:nth-child(9):hover) { --x: 12.5%; --y: 83.3%; }
+        .card.vidro:has(.zonas i:nth-child(10):hover) { --x: 37.5%; --y: 83.3%; }
+        .card.vidro:has(.zonas i:nth-child(11):hover) { --x: 62.5%; --y: 83.3%; }
+        .card.vidro:has(.zonas i:nth-child(12):hover) { --x: 87.5%; --y: 83.3%; }
+        .titulo-hero { font-size: clamp(3.25rem, 11vw, 6rem); line-height: 1; }
+        .linha-centro { width: 8rem; height: 1px; background: linear-gradient(90deg, transparent, #e2bb5a, transparent); }
+        .fio-ouro { border-color: rgba(226, 187, 90, .25) !important; }
+        @media (prefers-reduced-motion: reduce) { .vidro { transition: none; } .card.vidro:hover, .btn.vidro:hover { transform: none; } }
+        .desfoque { background: rgba(12, 12, 12, .6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .linha { height: 1px; background: linear-gradient(90deg, #e2bb5a, rgba(226, 187, 90, 0)); }
+        .fio { border-color: rgba(255, 255, 255, .08) !important; }
+    </style>
 </head>
-<body>
-<div class="container-fluid">
+<body class="text-light">
 
-
-    <div class="row">
-        <div class="col-sm-12">
-            <nav class="navbar rounded fixed-top navbar-expand-lg navbar-light bg-light shadow m-3">
-                <div class="container-fluid">
-                    <a class="navbar-brand" href="../index.html"><img src="../icons/logo.png" class="d-inline-block align-text-top" width="11pt"> UB Social</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="navbarNav">
-                        <ul class="navbar-nav">
-                            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="../sobre/sobre.html">Sobre</a></li>
-                            <li class="nav-item"><a class="nav-link" href="../cursos.html">Cursos</a></li>
-                            <li class="nav-item"><a class="nav-link" href="../livros/livros.html">Livros</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </nav>
-        </div>
+<nav class="navbar navbar-expand navbar-dark desfoque vidro rounded-pill fixed-top m-2 py-1">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold fs-6" href="../index.html"><img src="../icons/logo.png" class="align-text-top" width="11pt" alt=""> UB Social</a>
+        <ul class="navbar-nav ms-auto small">
+            <li class="nav-item"><a class="nav-link px-2" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link px-2" href="../sobre/sobre.html">Sobre</a></li>
+            <li class="nav-item"><a class="nav-link px-2" href="../cursos.html">Cursos</a></li>
+            <li class="nav-item"><a class="nav-link px-2" href="../livros/livros.html">Livros</a></li>
+        </ul>
     </div>
+</nav>
 
-    <div class="row">
-        <div class="col-sm-12 text-center" id="titulo">
-            <h1>Best Of</h1>
-            <h6><strong>Melhores opções e referências</strong></h6>
-            <a href="../index.html" class="btn btn-link text-decoration-none mb-3">Voltar</a>
-        </div>
-
-        <div class="col-sm-12">
-            <br><h4>Objetivo:</h4>
-            <p id="textoPost">Compartilhar minha opinião pessoal, baseada em experiência prática, auxiliando na compra racional de marcas referência no segmento de mercado eletrônico.</p>
-
-            <br><h4>Melhores marcas de eletrônicos:</h4>
-            <ul>
-                <li>Desktop:
-                    <ul>
-                        <li>PC e notebook: Apple e Dell/Alienware;</li>
-                        <li>Servidor: Dell (PowerEdge);</li>
-                        <li>Estabilizador de energia e no-break: APC Schneider Electric;</li>
-                        <li>Mouse e teclado: Logitech, Apple, Dell, Microsoft;</li>
-                        <li>Mousepad: Artisan;</li>
-                        <li>Monitor: Dell/Alienware, Asus ROG;</li>
-                        <li>Câmera: Intelbras (videomonitoramento), Logitech (webcam);</li>
-                        <li>Caixa de som (PC): Audioengine, Edifier, JBL (alternativa viável);</li>
-                        <li>Memória RAM convencional: Crucial (chip Micron);</li>
-                        <li>HD: Western Digital (linha Black Premium);</li>
-                        <li>SSD: Samsung;</li>
-                        <li>Processador desktop: AMD Ryzen;</li>
-                        <li>Processador mobile: Qualcomm Snapdragon;</li>
-                        <li>Fonte de alimentação (PSU): Seasonic;</li>
-                        <li>Bateria paralela, teclado interno para notebook: BringIT (mas da própria fabricante do notebook);</li>
-                    </ul>
-                </li>
-                <li>Mobile:
-                    <ul>
-                        <li>Smartphone: Apple, Xiaomi (linhas Ultra e Pro), Samsung (linha S);</li>
-                        <li>Smartwatch: Apple, Google Pixel, Samsung, Garmin (finalidade fit);</li>
-                        <li>Tablet: Apple;</li>
-                    </ul>
-                </li>
-                <li>Gadgets:
-                    <ul>
-                        <li>Microfone: Shure;</li>
-                        <li>Fone de ouvido: Sennheiser, Apple (AirPods Pro), Bose, Bowers & Wilkins, Harman Kardon/JBL (alternativa custo-benefício);</li>
-                        <li>Headphone: Sennheiser, Apple (AirPods Max - alternativa não profissional);</li>
-                        <li>Óculos inteligentes: RayBan Meta (lente Zeiss);</li>
-                        <li>Power Bank, carregador/cabos (celular): Anker;</li>
-                        <li>Mochila convencional: JanSport;</li>
-                        <li>Mochila notebook: Samsonite e Dell;</li>
-                    </ul>
-                </li>
-                <li>Gamer:
-                    <ul>
-                        <li>Videogame console: Playstation e Xbox;</li>
-                        <li>Videogame portátil: ROG Xbox Ally X;</li>
-                        <li>Smartphone gamer: ASUS ROG;</li>
-                        <li>Teclado mecânico: Keychron;</li>
-                        <li>Memória RAM gamer: G.Skill Trident, Corsair (chip Samsung B-die);</li>
-                        <li>Gabinete: Lian Li;</li>
-                        <li>Placa-mãe: ASUS;</li>
-                        <li>Placa de vídeo (GPU): NVIDIA;</li>
-                        <li>Placa de rede: TP-Link;</li>
-                        <li>Placa de capture: Elgato;</li>
-                        <li>Placa de áudio: Creative;</li>
-                        <li>Pasta Térmica: Thermal Grizzly;</li>
-                        <li>Cooler: Noctua;</li>
-                        <li>Cabos sleeved: CableMod;</li>
-                        <li>Water Cooler: Arctic;</li>
-                        <li>Cadeira e mesa gamer: Secretlab (linha Magnus), Herman Miller Logitech G Embody (cadeira gamer ergonômica);</li>
-                    </ul>
-                </li>
-                <li>Outros dispositivos:
-                    <ul>
-                        <li>Cadeira de escritório: Herman Miller Aeron;</li>
-                        <li>Mesa digital: Wacom;</li>
-                        <li>Digital pen: Wacom, Apple;</li>
-                        <li>Smart TV: Samsung;</li>
-                        <li>Pendrive: Sandisk;</li>
-                        <li>Impressora: Epson;</li>
-                        <li>Projetor: Epson;</li>
-                        <li>Leitor de eBooks: Amazon Kindle;</li>
-                        <li>Roteador e Mesh: TP-Link;</li>
-                        <li>TV Box: Apple TV, Amazon Fire TV, Google TV;</li>
-                        <li>Drones: DJI;</li>
-                        <li>Patinete elétrico: Segway-Ninebot (Xiaomi no Brasil, por indisponibilidade da Segway-Ninebot);</li>
-                        <li>Central multimídia automotiva: Pioneer;</li>
-                        <li>Câmera profissional fotográfica: Canon;</li>
-                        <li>Câmera profissional portátil: GoPro;</li>
-                        <li>Câmera profissional de vídeo: Sony;</li>
-                    </ul>
-                </li>
-                <li>Sistema operacional:
-                    <ul>
-                        <li>Sistema operacional mobile: iOS;</li>
-                        <li>Sistema operacional desktop doméstico: MacOS;</li>
-                        <li>Sistema operacional desktop para games: Windows 11;</li>
-                        <li>Sistema operacional desktop para compatibilidade com programas e periféricos: Windows 10;</li>
-                        <li>Sistema operacional desktop para profissionais de TI: Ubuntu LTS;</li>
-                        <li>Sistema operacional tablet: iPadOS;</li>
-                        <li>Sistema operacional smartwatch: watchOS;</li>
-                        <li>Sistema operacional televisivo: tvOS;</li>
-                        <li>Sistema operacional automotivo multimídia: Apple CarPlay;</li>
-                        <li>Sistema operacional automotivo autônomo: Waymo e Tesla FSD;</li>
-                        <li>Sistema operacional servidor: Ubuntu Server LTS.</li>
-                    </ul>
-                </li>
-                <li>Inteligência Artificial:
-                    <ul>
-                        <li>Gerar música: Suno;</li>
-                        <li>Gerar imagens: Gemini Nano Banana Pro e Midjourney (artísticas);</li>
-                        <li>Gerar vídeo: Seedance;</li>
-                        <li>Assistente de programação: Claude Code Pro e Lovable (vibe coding).</li>
-                    </ul>
-                </li>
-            </ul>
-
-            <br><h4>Sites técnicos (Computex):</h4>
-            <ul>
-                <li>Ranking de smartphones: GSMArena</li>
-                <li>Smartphones e tecnologias: Tom's Guide</li>
-                <li>Avaliação de smartphones: DxOMark</li>
-                <li>Eletrônicos e desktop: PCMag</li>
-                <li>Ranking de laptops: NotebookCheck</li>
-                <li>Equipamentos eletrônicos (hardware): Tom's Hardware</li>
-                <li>Novidades em tecnologia e rankings: TechRadar</li>
-                <li>Notícias e avaliação de produtos: Trusted Reviews</li>
-                <li>Avaliação de tecnologia: Reviewed Awards</li>
-                <li>Notícias de tecnologia e avaliações: PC World</li>
-                <li>Notícias de tecnologia: The Verge</li>
-                <li>Notícias de tecnologia: How-To Geek</li>
-                <li>Notícias de tecnologia (comunidade): XDA</li>
-                <li>Novidades em tecnologia Apple (comunidade): MacMagazine</li>
-                <li>Tecnologias gamer: PC Gamer</li>
-            </ul>
-
-            <h4>Sites para pesquisa de compra (preço e modelo):</h4>
-            <ul>
-                <li>Buscapé (comparador de preços)</li>
-                <li>TudoCelular (comparador de modelos de smartphones)</li>
-                <li>GSMArena (comparador de modelos de smartphones)</li>
-                <li>TechTudo (comparador de modelos de smartphones)</li>
-                <li>Que Notebook Comprar (comparador de modelos de notebooks)</li>
-                <li>Compras internacionais e montagem de PC: Pichau e Kabum</li>
-            </ul>
-        </div>
+<header class="d-flex flex-column justify-content-center align-items-center text-center px-3" style="min-height:65vh;padding-top:5rem">
+    <h1 class="ouro-grad titulo-hero fw-bold mb-3">Best Of</h1>
+    <p class="text-white-50 mb-4">Melhores opções e referências</p>
+    <div class="d-flex justify-content-center mt-2">
+        <div class="px-4 text-center"><div class="marca fs-5 ouro">71</div><div class="small text-white-50">categorias</div></div>
+        <div class="px-4 text-center border-start fio"><div class="marca fs-5 ouro">84</div><div class="small text-white-50">marcas</div></div>
+        <div class="px-4 text-center border-start fio"><div class="marca fs-5 ouro">7</div><div class="small text-white-50">segmentos</div></div>
     </div>
+</header>
 
+<main class="container pb-5 mt-4">
 
-<!--Rodapé-->
-<div class="row">
-    <div class="col-sm-12 text-center bg-black text-light pt-4 pb-3">
-        <p>Elaborado por Mateus Schwede<br><small class="text-muted">ubsocial.github.io</small></p>
+    <nav class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="#desktop" class="btn btn-sm rounded-pill vidro text-light px-3 py-2"><i class="bi bi-pc-display ouro me-1"></i>Desktop</a>
+        <a href="#mobile" class="btn btn-sm rounded-pill vidro text-light px-3 py-2"><i class="bi bi-phone ouro me-1"></i>Mobile</a>
+        <a href="#gadgets" class="btn btn-sm rounded-pill vidro text-light px-3 py-2"><i class="bi bi-headphones ouro me-1"></i>Gadgets</a>
+        <a href="#gamer" class="btn btn-sm rounded-pill vidro text-light px-3 py-2"><i class="bi bi-controller ouro me-1"></i>Gamer</a>
+        <a href="#outros" class="btn btn-sm rounded-pill vidro text-light px-3 py-2"><i class="bi bi-box-seam ouro me-1"></i>Outros</a>
+        <a href="#so" class="btn btn-sm rounded-pill vidro text-light px-3 py-2"><i class="bi bi-cpu ouro me-1"></i>Sistemas</a>
+        <a href="#ia" class="btn btn-sm rounded-pill vidro text-light px-3 py-2"><i class="bi bi-robot ouro me-1"></i>IA</a>
+    </nav>
+
+    <section id="desktop" class="mt-5 pt-4">
+        <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+            <h2 class="fs-2 fw-bold mb-0">Desktop</h2>
+            <span class="small text-white-50"><b class="ouro">15</b> categorias</span>
+        </div>
+        <div class="linha mb-4"></div>
+        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 g-3">
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">PC e notebook</small><b class="marca fs-5 lh-sm">Apple</b><b class="marca fs-5 lh-sm">Dell/Alienware</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Servidor</small><b class="marca fs-5 lh-sm">Dell</b><small class="text-white-50">PowerEdge</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Estabilizador e no-break</small><b class="marca fs-5 lh-sm">APC Schneider Electric</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Mouse e teclado</small><b class="marca fs-5 lh-sm">Logitech</b><b class="marca fs-5 lh-sm">Apple</b><b class="marca fs-5 lh-sm">Dell</b><b class="marca fs-5 lh-sm">Microsoft</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Mousepad</small><b class="marca fs-5 lh-sm">Artisan</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Monitor</small><b class="marca fs-5 lh-sm">Dell/Alienware</b><b class="marca fs-5 lh-sm">Asus ROG</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Câmera</small><b class="marca fs-5 lh-sm">Intelbras</b><small class="text-white-50">videomonitoramento</small><b class="marca fs-5 lh-sm">Logitech</b><small class="text-white-50">webcam</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Caixa de som (PC)</small><b class="marca fs-5 lh-sm">Audioengine</b><b class="marca fs-5 lh-sm">Edifier</b><b class="marca fs-5 lh-sm">JBL</b><small class="text-white-50">alternativa viável</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Memória RAM convencional</small><b class="marca fs-5 lh-sm">Crucial</b><small class="text-white-50">chip Micron</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">HD</small><b class="marca fs-5 lh-sm">Western Digital</b><small class="text-white-50">linha Black Premium</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">SSD</small><b class="marca fs-5 lh-sm">Samsung</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Processador desktop</small><b class="marca fs-5 lh-sm">AMD Ryzen</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Processador mobile</small><b class="marca fs-5 lh-sm">Qualcomm Snapdragon</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Fonte de alimentação (PSU)</small><b class="marca fs-5 lh-sm">Seasonic</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Bateria paralela e teclado interno (notebook)</small><b class="marca fs-5 lh-sm">BringIT</b><small class="text-white-50">mas da própria fabricante do notebook</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        </div>
+    </section>
+
+    <section id="mobile" class="mt-5 pt-4">
+        <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+            <h2 class="fs-2 fw-bold mb-0">Mobile</h2>
+            <span class="small text-white-50"><b class="ouro">3</b> categorias</span>
+        </div>
+        <div class="linha mb-4"></div>
+        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 g-3">
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Smartphone</small><b class="marca fs-5 lh-sm">Apple</b><b class="marca fs-5 lh-sm">Xiaomi</b><small class="text-white-50">linhas Ultra e Pro</small><b class="marca fs-5 lh-sm">Samsung</b><small class="text-white-50">linha S</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Smartwatch</small><b class="marca fs-5 lh-sm">Apple</b><b class="marca fs-5 lh-sm">Google Pixel</b><b class="marca fs-5 lh-sm">Samsung</b><b class="marca fs-5 lh-sm">Garmin</b><small class="text-white-50">finalidade fit</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Tablet</small><b class="marca fs-5 lh-sm">Apple</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        </div>
+    </section>
+
+    <section id="gadgets" class="mt-5 pt-4">
+        <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+            <h2 class="fs-2 fw-bold mb-0">Gadgets</h2>
+            <span class="small text-white-50"><b class="ouro">7</b> categorias</span>
+        </div>
+        <div class="linha mb-4"></div>
+        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 g-3">
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Microfone</small><b class="marca fs-5 lh-sm">Shure</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Fone de ouvido</small><b class="marca fs-5 lh-sm">Sennheiser</b><b class="marca fs-5 lh-sm">Apple AirPods Pro</b><b class="marca fs-5 lh-sm">Bose</b><b class="marca fs-5 lh-sm">Bowers &amp; Wilkins</b><b class="marca fs-5 lh-sm">Harman Kardon/JBL</b><small class="text-white-50">alternativa custo-benefício</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Headphone</small><b class="marca fs-5 lh-sm">Sennheiser</b><b class="marca fs-5 lh-sm">Apple AirPods Max</b><small class="text-white-50">alternativa não profissional</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Óculos inteligentes</small><b class="marca fs-5 lh-sm">RayBan Meta</b><small class="text-white-50">lente Zeiss</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Power Bank, carregador e cabos (celular)</small><b class="marca fs-5 lh-sm">Anker</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Mochila convencional</small><b class="marca fs-5 lh-sm">JanSport</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Mochila notebook</small><b class="marca fs-5 lh-sm">Samsonite</b><b class="marca fs-5 lh-sm">Dell</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        </div>
+    </section>
+
+    <section id="gamer" class="mt-5 pt-4">
+        <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+            <h2 class="fs-2 fw-bold mb-0">Gamer</h2>
+            <span class="small text-white-50"><b class="ouro">16</b> categorias</span>
+        </div>
+        <div class="linha mb-4"></div>
+        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 g-3">
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Videogame console</small><b class="marca fs-5 lh-sm">Playstation</b><b class="marca fs-5 lh-sm">Xbox</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Videogame portátil</small><b class="marca fs-5 lh-sm">ROG Xbox Ally X</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Smartphone gamer</small><b class="marca fs-5 lh-sm">ASUS ROG</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Teclado mecânico</small><b class="marca fs-5 lh-sm">Keychron</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Memória RAM gamer</small><b class="marca fs-5 lh-sm">G.Skill Trident</b><b class="marca fs-5 lh-sm">Corsair</b><small class="text-white-50">chip Samsung B-die</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Gabinete</small><b class="marca fs-5 lh-sm">Lian Li</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Placa-mãe</small><b class="marca fs-5 lh-sm">ASUS</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Placa de vídeo (GPU)</small><b class="marca fs-5 lh-sm">NVIDIA</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Placa de rede</small><b class="marca fs-5 lh-sm">TP-Link</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Placa de captura</small><b class="marca fs-5 lh-sm">Elgato</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Placa de áudio</small><b class="marca fs-5 lh-sm">Creative</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Pasta térmica</small><b class="marca fs-5 lh-sm">Thermal Grizzly</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Cooler</small><b class="marca fs-5 lh-sm">Noctua</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Cabos sleeved</small><b class="marca fs-5 lh-sm">CableMod</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Water cooler</small><b class="marca fs-5 lh-sm">Arctic</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Cadeira e mesa gamer</small><b class="marca fs-5 lh-sm">Secretlab</b><small class="text-white-50">linha Magnus</small><b class="marca fs-5 lh-sm">Herman Miller Logitech G Embody</b><small class="text-white-50">cadeira ergonômica</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        </div>
+    </section>
+
+    <section id="outros" class="mt-5 pt-4">
+        <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+            <h2 class="fs-2 fw-bold mb-0">Outros dispositivos</h2>
+            <span class="small text-white-50"><b class="ouro">15</b> categorias</span>
+        </div>
+        <div class="linha mb-4"></div>
+        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 g-3">
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Cadeira de escritório</small><b class="marca fs-5 lh-sm">Herman Miller Aeron</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Mesa digital</small><b class="marca fs-5 lh-sm">Wacom</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Digital pen</small><b class="marca fs-5 lh-sm">Wacom</b><b class="marca fs-5 lh-sm">Apple</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Smart TV</small><b class="marca fs-5 lh-sm">Samsung</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Pendrive</small><b class="marca fs-5 lh-sm">Sandisk</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Impressora e projetor</small><b class="marca fs-5 lh-sm">Epson</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Leitor de eBooks</small><b class="marca fs-5 lh-sm">Amazon Kindle</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Roteador e Mesh</small><b class="marca fs-5 lh-sm">TP-Link</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">TV Box</small><b class="marca fs-5 lh-sm">Apple TV</b><b class="marca fs-5 lh-sm">Amazon Fire TV</b><b class="marca fs-5 lh-sm">Google TV</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Drones</small><b class="marca fs-5 lh-sm">DJI</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Patinete elétrico</small><b class="marca fs-5 lh-sm">Segway-Ninebot</b><small class="text-white-50">Xiaomi no Brasil, por indisponibilidade da Segway-Ninebot</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Central multimídia automotiva</small><b class="marca fs-5 lh-sm">Pioneer</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Câmera profissional fotográfica</small><b class="marca fs-5 lh-sm">Canon</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Câmera profissional portátil</small><b class="marca fs-5 lh-sm">GoPro</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Câmera profissional de vídeo</small><b class="marca fs-5 lh-sm">Sony</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        </div>
+    </section>
+
+    <section id="so" class="mt-5 pt-4">
+        <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+            <h2 class="fs-2 fw-bold mb-0">Sistema operacional</h2>
+            <span class="small text-white-50"><b class="ouro">11</b> categorias</span>
+        </div>
+        <div class="linha mb-4"></div>
+        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 g-3">
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Mobile</small><b class="marca fs-5 lh-sm">iOS</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Desktop doméstico</small><b class="marca fs-5 lh-sm">MacOS</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Desktop para games</small><b class="marca fs-5 lh-sm">Windows 11</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Desktop para compatibilidade com programas e periféricos</small><b class="marca fs-5 lh-sm">Windows 10</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Desktop para profissionais de TI</small><b class="marca fs-5 lh-sm">Ubuntu LTS</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Tablet</small><b class="marca fs-5 lh-sm">iPadOS</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Smartwatch</small><b class="marca fs-5 lh-sm">watchOS</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Televisivo</small><b class="marca fs-5 lh-sm">tvOS</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Automotivo multimídia</small><b class="marca fs-5 lh-sm">Apple CarPlay</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Automotivo autônomo</small><b class="marca fs-5 lh-sm">Waymo</b><b class="marca fs-5 lh-sm">Tesla FSD</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Servidor</small><b class="marca fs-5 lh-sm">Ubuntu Server LTS</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        </div>
+    </section>
+
+    <section id="ia" class="mt-5 pt-4">
+        <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+            <h2 class="fs-2 fw-bold mb-0">Inteligência Artificial</h2>
+            <span class="small text-white-50"><b class="ouro">4</b> categorias</span>
+        </div>
+        <div class="linha mb-4"></div>
+        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 g-3">
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Gerar música</small><b class="marca fs-5 lh-sm">Suno</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Gerar imagens</small><b class="marca fs-5 lh-sm">Gemini Nano Banana Pro</b><b class="marca fs-5 lh-sm">Midjourney</b><small class="text-white-50">artísticas</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Gerar vídeo</small><b class="marca fs-5 lh-sm">Seedance</b><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+            <div class="col"><div class="card h-100 vidro text-light p-3 gap-1"><small class="ouro fw-semibold">Assistente de programação</small><b class="marca fs-5 lh-sm">Claude Code Pro</b><b class="marca fs-5 lh-sm">Lovable</b><small class="text-white-50">vibe coding</small><span class="zonas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        </div>
+    </section>
+
+    <section id="fontes" class="mt-5 pt-5">
+        <div class="linha mb-4"></div>
+        <h2 class="fs-5 mb-1">Fontes de referência</h2>
+        <p class="small text-white-50 mb-4">Sites em que me baseei para chegar a estes resultados. Deixo a lista aqui para quem quiser consultar fontes confiáveis.</p>
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col"><h3 class="h6 ouro mb-2">Sites técnicos (Computex)</h3><ul class="list-group list-group-flush"><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>GSMArena</b><span class="text-white-50 text-end">Ranking de smartphones</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>Tom's Guide</b><span class="text-white-50 text-end">Smartphones e tecnologias</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>DxOMark</b><span class="text-white-50 text-end">Avaliação de smartphones</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>PCMag</b><span class="text-white-50 text-end">Eletrônicos e desktop</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>NotebookCheck</b><span class="text-white-50 text-end">Ranking de laptops</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>Tom's Hardware</b><span class="text-white-50 text-end">Equipamentos eletrônicos (hardware)</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>TechRadar</b><span class="text-white-50 text-end">Novidades em tecnologia e rankings</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>Trusted Reviews</b><span class="text-white-50 text-end">Notícias e avaliação de produtos</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>Reviewed Awards</b><span class="text-white-50 text-end">Avaliação de tecnologia</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>PC World</b><span class="text-white-50 text-end">Notícias de tecnologia e avaliações</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>The Verge, How-To Geek</b><span class="text-white-50 text-end">Notícias de tecnologia</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>XDA</b><span class="text-white-50 text-end">Notícias de tecnologia (comunidade)</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>MacMagazine</b><span class="text-white-50 text-end">Novidades Apple (comunidade)</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>PC Gamer</b><span class="text-white-50 text-end">Tecnologias gamer</span></li></ul></div>
+            <div class="col"><h3 class="h6 ouro mb-2">Pesquisa de compra (preço e modelo)</h3><ul class="list-group list-group-flush"><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>Buscapé</b><span class="text-white-50 text-end">Comparador de preços</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>TudoCelular, GSMArena, TechTudo</b><span class="text-white-50 text-end">Comparador de modelos de smartphones</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>Que Notebook Comprar</b><span class="text-white-50 text-end">Comparador de modelos de notebooks</span></li><li class="list-group-item bg-transparent text-light fio px-0 py-2 d-flex justify-content-between gap-3 small"><b>Pichau, Kabum</b><span class="text-white-50 text-end">Compras internacionais e montagem de PC</span></li></ul></div>
+        </div>
+    </section>
+
+    <div class="col-lg-6 mx-auto text-center mt-5 pt-4">
+        <h2 class="h6 ouro mb-2">Objetivo</h2>
+        <p class="small text-white-50 mb-0">Compartilhar minha opinião pessoal, baseada em experiência prática, auxiliando na compra racional de marcas referência no segmento de mercado eletrônico.</p>
     </div>
-</div>
+</main>
 
-</div>
+<footer class="bg-black text-center px-3 py-5 mt-4 border-top fio-ouro">
+    <div class="py-2">
+        <p class="small text-white-50 mb-1">Elaborado por Mateus Schwede</p>
+        <small class="text-white-50">ubsocial.github.io</small>
+    </div>
+</footer>
+
 </body>
 </html>
 
